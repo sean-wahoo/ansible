@@ -1,0 +1,8 @@
+pve-servers:
+  hosts:
+    sachiel:
+      ansible_host: 10.69.1.20
+      ansible_user: root
+    shamshel:
+      ansible_host: 10.69.2.20
+      ansible_user: root

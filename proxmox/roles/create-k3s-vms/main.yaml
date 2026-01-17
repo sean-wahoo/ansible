@@ -1,0 +1,16 @@
+- name: set env vars
+  include_tasks: "{{ project_root }}/roles/common/tasks/load-env.yaml"
+- name: create-vms-in-loop
+  include_tasks: "{{ project_root }}/roles/common/tasks/create-ci-vm.yaml"
+  loop: "{{ range(0, 5) | list }}"
+  loop_control:
+    index_var: idx
+  vars:
+    vm_name: "k3s-00{{ idx }}"
+    newid: "40{{ idx }}"
+    ip_address: "10.69.2.10{{ idx + 1 }}/24"
+    gateway: "10.69.2.1"
+    dns_server: 10.69.2.248
+    vm_tags:
+      - "k3s"
+      - "{{ (idx == 3 or idx == 4) | ternary('agent-node', 'server-node') }}"

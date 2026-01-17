@@ -1,0 +1,9 @@
+- name: set env vars
+  include_tasks: "{{ project_root }}/roles/common/tasks/load-env.yaml"
+- name: remove-vms-with-ids
+  include_tasks: "{{ project_root }}/roles/common/tasks/remove-ci-vm.yaml"
+  loop: "{{ vmids }}"
+  loop_control:
+    index_var: idx
+  vars:
+    vm_name: "k3s-00{{ idx }}"

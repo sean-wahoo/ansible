@@ -1,0 +1,24 @@
+- name: create-ci-vm
+  community.proxmox.proxmox_kvm:
+    name: "{{ vm_name }}"
+    newid: "{{ newid }}"
+    vmid: 100
+    clone: ubuntu-server
+    ciupgrade: true
+    node: "shamshel"
+    onboot: true
+    nameservers: "{{ dns_server }},1.1.1.1,1.0.0.1"
+    full: false
+- name: set-tags
+  community.proxmox.proxmox_kvm:
+    vmid: "{{ newid }}"
+    name: "{{ vm_name }}"
+    tags: "{{ vm_tags }}"
+    ipconfig:
+      ipconfig0: "ip={{ ip_address }},gw={{ gateway }}"
+    update: true
+- name: start
+  community.proxmox.proxmox_kvm:
+    vmid: "{{ newid }}"
+    name: "{{ vm_name }}"
+    state: started

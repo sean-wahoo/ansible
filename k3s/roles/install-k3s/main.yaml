@@ -1,0 +1,8 @@
+- name: set env vars
+  include_tasks: "{{ project_root }}/roles/common/tasks/load-env.yaml"
+
+# - name: create-vms-in-loop
+# include_tasks: "{{ project_root }}/roles/create-k3s-servers/tasks/create-linked-clone.yaml"
+# loop: "{{ range(0, 5) | list }}"
+# loop_control:
+#   index_var: idx

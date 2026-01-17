@@ -1,0 +1,7 @@
+- name: import k3s cluster playbook
+  ansible.builtin.import_playbook: k3s.orchestration.site
+- name: install-k3s
+  hosts: k3s-cluster
+  tasks:
+    - name: run k3s task
+      ansible.builtin.include_tasks: "{{ project_root }}/roles/install-k3s/main.yaml"

@@ -1,0 +1,10 @@
+- name: stop-ci-vm
+  community.proxmox.proxmox_kvm:
+    name: "{{ vm_name }}"
+    node: "shamshel"
+    state: stopped
+- name: remove-ci-vm
+  community.proxmox.proxmox_kvm:
+    name: "{{ vm_name }}"
+    node: "shamshel"
+    state: absent

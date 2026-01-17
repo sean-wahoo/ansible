@@ -1,0 +1,11 @@
+- name: provision-vms
+  hosts: shamshel
+  vars:
+    ansible_python_interpreter: /opt/proxmoxer-venv/bin/python3
+  vars_files:
+    - "group_vars/defaults/proxmox-api.yaml"
+  module_defaults:
+    community.proxmox.proxmox_kvm: "{{ proxmox_api_config }}"
+  tasks:
+    - name: run create k3s vms
+      ansible.builtin.include_tasks: "{{ project_root }}/roles/create-k3s-vms/main.yaml"

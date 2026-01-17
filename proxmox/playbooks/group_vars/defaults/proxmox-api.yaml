@@ -1,0 +1,6 @@
+proxmox_api_config:
+  api_host: "{{ env_vars.PROXMOX_HOST }}"
+  api_user: "{{ env_vars.PROXMOX_USER }}"
+  api_token_id: "{{ env_vars.PROXMOX_TOKEN_ID }}"
+  api_token_secret: "{{ env_vars.PROXMOX_TOKEN_SECRET }}"
+  node: "shamshel"
